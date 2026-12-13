@@ -10,7 +10,7 @@
 
 *A dark-mode, interactive developer portfolio engineered to feel like a sleek command center — featuring a live particle canvas, built-in CLI terminal, project deep-dives, and a print-ready resume.*
 
-[Live Demo](https://harshit-kr-rai.github.io) • [GitHub](https://github.com/Harshit-Kr-Rai) • [LinkedIn](https://www.linkedin.com/in/harshit-kumar-rai-7b292b321) • [Email](mailto:akumar57226@gmail.com)
+• [GitHub](https://github.com/Harshit-Kr-Rai) • [LinkedIn](https://www.linkedin.com/in/harshit-kumar-rai-7b292b321) • [Email](mailto:akumar57226@gmail.com)
 
 </div>
 
