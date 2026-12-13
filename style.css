@@ -1,0 +1,144 @@
+/* Base typography & scrollbar styling */
+
+* {
+font-family: 'Play', sans-serif;
+}
+
+body {
+background-color: #070709;
+color: #ffffff;
+overflow-x: hidden;
+}
+
+/* Custom red-accented scrollbar */
+::-webkit-scrollbar {
+width: 8px;
+}
+::-webkit-scrollbar-track {
+background: #0a0a0d;
+}
+::-webkit-scrollbar-thumb {
+background: #2b2b33;
+border-radius: 9999px;
+border: 2px solid #0a0a0d;
+}
+::-webkit-scrollbar-thumb:hover {
+background: #e50914;
+}
+
+/* Subtle cyber grid background */
+.cyber-grid {
+background-image:
+linear-gradient(to right, rgba(229, 9, 20, 0.04) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(229, 9, 20, 0.04) 1px, transparent 1px);
+background-size: 48px 48px;
+}
+
+/* Ambient floating red orb animation */
+@keyframes floatOrb {
+0%, 100% { transform: translate(0, 0) scale(1); }
+50% { transform: translate(24px, -28px) scale(1.08); }
+}
+.orb-animate {
+animation: floatOrb 12s ease-in-out infinite;
+}
+.orb-animate-delay {
+animation: floatOrb 16s ease-in-out infinite reverse;
+}
+
+/* Typewriter cursor blink */
+@keyframes blinkCursor {
+0%, 49% { opacity: 1; }
+50%, 100% { opacity: 0; }
+}
+.cursor-blink {
+animation: blinkCursor 0.9s infinite;
+}
+
+/* Scroll reveal animations */
+.reveal {
+opacity: 0;
+transform: translateY(28px);
+transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Card hover border & glow */
+.red-card {
+background: linear-gradient(145deg, #111116, #0c0c10);
+border: 1px solid rgba(255, 255, 255, 0.07);
+transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.red-card:hover {
+transform: translateY(-4px);
+border-color: rgba(255, 30, 45, 0.55);
+box-shadow: 0 10px 30px -10px rgba(229, 9, 20, 0.25);
+}
+
+/* Active tab pill */
+.filter-btn.active,
+.skill-filter-btn.active {
+background: #e50914;
+color: #ffffff;
+border-color: #e50914;
+box-shadow: 0 0 18px rgba(255, 30, 45, 0.45);
+}
+
+/* Animated skill bar fill */
+.skill-bar-fill {
+width: 0%;
+transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast slide animation */
+#toast {
+transform: translateY(120%);
+opacity: 0;
+transition: transform 0.35s ease, opacity 0.35s ease;
+}
+#toast.show {
+transform: translateY(0);
+opacity: 1;
+}
+
+/* Active navbar link highlight */
+.nav-link.active {
+color: #e50914;
+position: relative;
+}
+.nav-link.active::after {
+content: '';
+position: absolute;
+left: 0;
+bottom: -6px;
+width: 100%;
+height: 2px;
+background: #e50914;
+box-shadow: 0 0 8px rgba(229, 9, 20, 0.8);
+}
+
+/* Print-friendly resume mode */
+@media print {
+header, #hero-canvas, #toast, #project-modal, #mini-terminal-section, .no-print, #contact-form {
+display: none !important;
+}
+body {
+background: #ffffff !important;
+color: #111111 !important;
+}
+.red-card {
+background: #ffffff !important;
+border: 1px solid #d1d5db !important;
+box-shadow: none !important;
+color: #111111 !important;
+}
+h1, h2, h3, strong {
+color: #000000 !important;
+}
+p, li, span {
+color: #222222 !important;
+}
+}

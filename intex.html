@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harshit Kumar Rai | Computer Science & AI/ML Portfolio</title>
+
+  <!-- Google Font: Play -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome for crisp UI & tech icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            play: ['"Play"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070709',
+            void: '#0a0a0d',
+            charcoal: '#0f0f13',
+            graphite: '#16161c',
+            crimson: '#e50914',
+            blood: '#b80710',
+            scarlet: '#ff1e2d',
+          },
+          boxShadow: {
+            'red-glow': '0 0 25px -5px rgba(229, 9, 20, 0.35)',
+            'red-glow-lg': '0 0 40px -6px rgba(255, 30, 45, 0.5)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-crimson selection:text-white">
+
+  <!-- ===================== SCROLL PROGRESS BAR ===================== -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-blood via-crimson to-scarlet z-[60] w-0 transition-[width] duration-75 shadow-[0_0_10px_rgba(229,9,20,0.9)]"></div>
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b border-transparent bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#home" class="text-2xl sm:text-3xl font-bold tracking-wider text-white flex items-center gap-0.5 hover:opacity-90 transition">
+        HARSHIT<span class="text-crimson text-3xl sm:text-4xl leading-none">.</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm uppercase tracking-widest text-gray-300">
+        <a href="#about" class="nav-link hover:text-crimson transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-crimson transition-colors">Skills</a>
+        <a href="#projects" class="nav-link hover:text-crimson transition-colors">Projects</a>
+        <a href="#education" class="nav-link hover:text-crimson transition-colors">Education</a>
+        <a href="#certifications" class="nav-link hover:text-crimson transition-colors">Certifications</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-lg border border-crimson text-crimson hover:bg-crimson hover:text-white transition-all shadow-red-glow">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="menu-toggle" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-charcoal border border-white/10 text-gray-200 hover:text-crimson hover:border-crimson/50 transition">
+        <i id="menu-icon" class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-void/95 backdrop-blur-lg border-b border-white/10 px-6 py-5 space-y-4">
+      <a href="#about" class="mobile-link block text-sm uppercase tracking-widest text-gray-200 hover:text-crimson py-1">About</a>
+      <a href="#skills" class="mobile-link block text-sm uppercase tracking-widest text-gray-200 hover:text-crimson py-1">Skills</a>
+      <a href="#projects" class="mobile-link block text-sm uppercase tracking-widest text-gray-200 hover:text-crimson py-1">Projects</a>
+      <a href="#education" class="mobile-link block text-sm uppercase tracking-widest text-gray-200 hover:text-crimson py-1">Education</a>
+      <a href="#certifications" class="mobile-link block text-sm uppercase tracking-widest text-gray-200 hover:text-crimson py-1">Certifications</a>
+      <a href="#contact" class="mobile-link block text-center text-sm uppercase tracking-widest bg-crimson text-white py-3 rounded-lg font-bold shadow-red-glow">Contact Me</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden cyber-grid">
+      <!-- Interactive Particle Canvas Background -->
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+      <!-- Ambient Glowing Red Orbs -->
+      <div class="absolute top-20 -left-24 w-72 h-72 sm:w-96 sm:h-96 bg-crimson/20 rounded-full blur-[120px] pointer-events-none orb-animate"></div>
+      <div class="absolute bottom-10 -right-24 w-72 h-72 sm:w-96 sm:h-96 bg-blood/15 rounded-full blur-[130px] pointer-events-none orb-animate-delay"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal border border-crimson/30 text-xs sm:text-sm tracking-widest uppercase text-gray-200">
+            <span class="w-2 h-2 rounded-full bg-crimson animate-pulse"></span>
+            Welcome to my portfolio &bull; Haldia, India
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-7xl font-bold tracking-tight leading-tight text-white">
+            HARSHIT <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-crimson">KUMAR RAI</span>
+          </h1>
+
+          <!-- Animated Typewriter Role -->
+          <div class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-200 min-h-[2.5rem] flex items-center">
+            <span class="text-crimson mr-2">&gt;_</span>
+            <span id="typewriter-text"></span>
+            <span class="inline-block w-0.5 h-7 bg-crimson ml-1 cursor-blink"></span>
+          </div>
+
+          <p class="text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Computer Science &amp; Engineering undergraduate specializing in Artificial Intelligence &amp; Machine Learning. Focused on building modular Java software, reliable web applications, and practical NLP/ML models.
+          </p>
+
+          <!-- Primary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2 no-print">
+            <a href="#projects" class="px-7 py-3.5 rounded-xl bg-crimson hover:bg-blood text-white font-bold tracking-wider uppercase text-sm transition-all shadow-red-glow hover:shadow-red-glow-lg flex items-center gap-2">
+              <i class="fa-solid fa-code"></i> View Projects
+            </a>
+            <button id="print-resume-btn" type="button" class="px-7 py-3.5 rounded-xl bg-charcoal border border-crimson/50 hover:bg-crimson/15 text-white font-bold tracking-wider uppercase text-sm transition-all flex items-center gap-2">
+              <i class="fa-solid fa-file-arrow-down text-crimson"></i> Resume / Print
+            </button>
+            <a href="#contact" class="px-7 py-3.5 rounded-xl bg-charcoal border border-white/15 hover:border-crimson text-white font-bold tracking-wider uppercase text-sm transition-all flex items-center gap-2">
+              <i class="fa-regular fa-paper-plane text-crimson"></i> Contact Me
+            </a>
+          </div>
+
+          <!-- Quick Contact & Social Icons -->
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <a href="mailto:akumar57226@gmail.com" title="Email Harshit" class="w-11 h-11 rounded-lg bg-charcoal border border-white/10 hover:border-crimson hover:text-crimson flex items-center justify-center transition">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/harshit-kumar-rai-7b292b321" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" class="px-4 h-11 rounded-lg bg-charcoal border border-white/10 hover:border-crimson hover:text-crimson flex items-center gap-2 text-sm transition">
+              <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Harshit-Kr-Rai" target="_blank" rel="noopener noreferrer" title="GitHub Profile" class="px-4 h-11 rounded-lg bg-charcoal border border-white/10 hover:border-crimson hover:text-crimson flex items-center gap-2 text-sm transition">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Futuristic Red & Black Terminal / Profile Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-2xl bg-charcoal border border-crimson/30 shadow-red-glow overflow-hidden">
+            <!-- Window Top Bar -->
+            <div class="flex items-center justify-between px-4 py-3 bg-graphite border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-crimson"></span>
+                <span class="w-3 h-3 rounded-full bg-gray-600"></span>
+                <span class="w-3 h-3 rounded-full bg-gray-700"></span>
+              </div>
+              <span class="text-xs text-gray-400 tracking-widest uppercase">developer_profile.java</span>
+              <i class="fa-solid fa-microchip text-crimson text-xs"></i>
+            </div>
+
+            <!-- Code Content -->
+            <div class="p-6 text-sm sm:text-base leading-relaxed font-play space-y-1.5 text-gray-300">
+              <p><span class="text-crimson font-bold">public class</span> <span class="text-white font-bold">HarshitRai</span> {</p>
+              <p class="pl-4"><span class="text-gray-500">// Haldia Institute of Technology (2023-2027)</span></p>
+              <p class="pl-4"><span class="text-scarlet">String</span> role = <span class="text-emerald-400">"CS Undergrad | Java &amp; AI/ML"</span>;</p>
+              <p class="pl-4"><span class="text-scarlet">double</span> cgpa = <span class="text-white font-bold">8.59</span>;</p>
+              <p class="pl-4"><span class="text-scarlet">String[]</span> stack = {</p>
+              <p class="pl-8 text-emerald-400">"Python", "Java", "React", "SQL",</p>
+              <p class="pl-8 text-emerald-400">"TensorFlow", "Keras", "NLP"</p>
+              <p class="pl-4">};</p>
+              <p class="pl-4"><span class="text-scarlet">String</span> status = <span class="text-crimson">"Open to Opportunities"</span>;</p>
+              <p>}</p>
+            </div>
+
+            <!-- Bottom Status Strip -->
+            <div class="px-6 py-3.5 bg-void border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                Build: <strong class="text-white">Passing (19/19 checks)</strong>
+              </span>
+              <span class="text-crimson font-bold">B.Tech AI &amp; ML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT & QUICK STATS SECTION ===================== -->
+    <section id="about" class="py-20 sm:py-24 bg-void border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- About Text -->
+          <div class="lg:col-span-6 reveal space-y-5">
+            <div class="flex items-center gap-3">
+              <span class="h-0.5 w-10 bg-crimson"></span>
+              <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">About Me</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">
+              Building Reliable Software &amp; <span class="text-crimson">Intelligent Systems</span>
+            </h2>
+            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
+              Computer Science and Engineering undergraduate specializing in Artificial Intelligence and Machine Learning, with intermediate proficiency in Java, Python, OOP and web development.
+            </p>
+            <p class="text-gray-300 leading-relaxed text-base sm:text-lg">
+              Hands-on experience building modular software applications, integrating APIs and implementing machine learning models. Strong foundation in data structures and problem-solving, with a focus on reliable, maintainable software and practical solutions.
+            </p>
+
+            <div class="pt-3 flex flex-wrap gap-6 text-sm text-gray-300">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-location-dot text-crimson"></i>
+                <span>Haldia, West Bengal, India</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-language text-crimson"></i>
+                <span>English, Hindi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Grid -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 reveal">
+            <div class="red-card rounded-2xl p-6">
+              <i class="fa-solid fa-graduation-cap text-crimson text-2xl mb-3"></i>
+              <div class="text-3xl sm:text-4xl font-bold text-white">8.59<span class="text-lg text-gray-400">/10</span></div>
+              <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">B.Tech CGPA</div>
+            </div>
+
+            <div class="red-card rounded-2xl p-6">
+              <i class="fa-solid fa-calendar-days text-crimson text-2xl mb-3"></i>
+              <div class="text-2xl sm:text-3xl font-bold text-white">2023–27</div>
+              <div class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">B.Tech AI &amp; ML</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE MINI-TERMINAL ===================== -->
+    <section id="mini-terminal-section" class="py-12 bg-void border-t border-white/5 no-print">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-2xl bg-charcoal border border-crimson/40 shadow-red-glow overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-graphite border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-crimson"></span>
+              <span class="w-3 h-3 rounded-full bg-gray-600"></span>
+              <span class="w-3 h-3 rounded-full bg-gray-700"></span>
+            </div>
+            <span class="text-xs text-gray-400 tracking-widest uppercase">harshit@portfolio:~ (type 'help')</span>
+            <i class="fa-solid fa-terminal text-crimson text-xs"></i>
+          </div>
+          <div id="terminal-output" class="p-4 sm:p-5 text-xs sm:text-sm text-gray-300 space-y-2 max-h-56 overflow-y-auto font-play">
+            <p class="text-crimson font-bold">Welcome to Harshit's Interactive CLI v1.0</p>
+            <p>Type <span class="text-white font-bold">help</span> to see available commands (<span class="text-gray-400">skills, projects, education, certifications, contact, clear</span>).</p>
+          </div>
+          <form id="terminal-form" class="flex items-center gap-2 px-4 py-3 bg-void border-t border-white/10">
+            <span class="text-crimson font-bold text-sm">&gt;_</span>
+            <input id="terminal-input" type="text" autocomplete="off" placeholder="Enter command (e.g. help, skills, projects)..."
+              class="w-full bg-transparent text-sm text-white placeholder-gray-600 focus:outline-none" />
+            <button type="submit" class="px-3 py-1 rounded bg-crimson/20 hover:bg-crimson text-xs font-bold uppercase tracking-wider text-white transition">Run</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TECHNICAL SKILLS SECTION ===================== -->
+    <section id="skills" class="py-20 sm:py-24 bg-obsidian border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">Capabilities</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+            Technical <span class="text-crimson">Skills</span> &amp; Stack
+          </h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base">
+            Categorized expertise across core programming, AI/ML frameworks, web development, and engineering tools.
+          </p>
+        </div>
+
+        <!-- Interactive Skill Filter Tabs -->
+        <div class="flex flex-wrap justify-center gap-2 mb-10 reveal" role="tablist" aria-label="Filter skills">
+          <button data-skill-filter="all" class="skill-filter-btn active px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 transition">All</button>
+          <button data-skill-filter="languages" class="skill-filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">Languages</button>
+          <button data-skill-filter="web" class="skill-filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">Web Dev</button>
+          <button data-skill-filter="aiml" class="skill-filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">AI / ML</button>
+          <button data-skill-filter="tools" class="skill-filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">Tools &amp; Core CS</button>
+        </div>
+
+        <!-- Bento Skills Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Programming Languages -->
+          <div data-skill-category="languages" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                  <i class="fa-solid fa-terminal"></i>
+                </span>
+                <h3 class="text-lg font-bold text-white">Programming Languages</h3>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Python</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Java</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">JavaScript</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">SQL</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="88%"></div>
+            </div>
+          </div>
+
+          <!-- Web Development -->
+          <div data-skill-category="web" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                <i class="fa-solid fa-globe"></i>
+              </span>
+              <h3 class="text-lg font-bold text-white">Web Development</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">HTML</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">CSS</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">React</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="82%"></div>
+            </div>
+          </div>
+
+          <!-- AI / ML -->
+          <div data-skill-category="aiml" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                <i class="fa-solid fa-brain"></i>
+              </span>
+              <h3 class="text-lg font-bold text-white">Artificial Intelligence / ML</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Deep Learning</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">NLP</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Model Training</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="85%"></div>
+            </div>
+          </div>
+
+          <!-- Frameworks & Libraries -->
+          <div data-skill-category="aiml" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                <i class="fa-solid fa-layer-group"></i>
+              </span>
+              <h3 class="text-lg font-bold text-white">Frameworks &amp; Libraries</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">TensorFlow</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Keras</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">NumPy</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Pandas</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="84%"></div>
+            </div>
+          </div>
+
+          <!-- Tools & Platforms -->
+          <div data-skill-category="tools" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </span>
+              <h3 class="text-lg font-bold text-white">Tools &amp; Platforms</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Git</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">GitHub</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Streamlit</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Jupyter</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">VS Code</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="90%"></div>
+            </div>
+          </div>
+
+          <!-- Core CS & Languages -->
+          <div data-skill-category="tools" class="skill-card red-card rounded-2xl p-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="w-10 h-10 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center">
+                <i class="fa-solid fa-sitemap"></i>
+              </span>
+              <h3 class="text-lg font-bold text-white">Core CS &amp; Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Data Structures</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">OOP</span>
+              <span class="px-3 py-1 rounded-md bg-graphite border border-white/10 text-sm text-gray-200">Model Evaluation</span>
+              <span class="px-3 py-1 rounded-md bg-crimson/10 border border-crimson/30 text-sm text-gray-200">English</span>
+              <span class="px-3 py-1 rounded-md bg-crimson/10 border border-crimson/30 text-sm text-gray-200">Hindi</span>
+            </div>
+            <div class="w-full h-1.5 bg-graphite rounded-full overflow-hidden">
+              <div class="skill-bar-fill h-full bg-gradient-to-r from-blood to-crimson rounded-full" data-width="86%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS SECTION ===================== -->
+    <section id="projects" class="py-20 sm:py-24 bg-void border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">Portfolio</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+              Featured <span class="text-crimson">Projects</span>
+            </h2>
+          </div>
+
+          <!-- Interactive Project Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 transition">All</button>
+            <button data-filter="ai" class="filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">AI/ML</button>
+            <button data-filter="web" class="filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">Web Dev</button>
+            <button data-filter="java" class="filter-btn px-4 py-2 rounded-lg border border-white/15 bg-charcoal text-xs sm:text-sm uppercase tracking-wider text-gray-200 hover:border-crimson transition">Java</button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Language Detection System -->
+          <article data-category="ai" class="project-card red-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-graphite border border-white/15 text-xs font-bold uppercase tracking-wider text-gray-200">
+                  98% Accuracy
+                </span>
+                <span class="text-xs text-gray-400 uppercase tracking-widest">AI &amp; ML / NLP</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
+                Language Detection System
+              </h3>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                Built an RNN-based multilingual text classifier using Python, TensorFlow and Keras for accurate real-time language identification.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-300 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Implemented text cleaning, tokenization and padding; achieved <strong class="text-white">98% model accuracy</strong>.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Deployed real-time language predictions using Streamlit; individual project mentored by Aditya Yadav.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Python</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">TensorFlow</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Keras</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">NLP</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Streamlit</span>
+              </div>
+              <div class="flex items-center gap-3 no-print">
+                <button type="button" data-project="language-detection" class="deep-dive-btn text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-crimson/15 border border-crimson/40 text-white hover:bg-crimson transition">
+                  Deep Dive
+                </button>
+                <a href="https://github.com/Harshit-Kr-Rai" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-crimson hover:text-white transition flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Currency Converter -->
+          <article data-category="web" class="project-card red-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-graphite border border-white/15 text-xs font-bold uppercase tracking-wider text-gray-200">
+                  Live API Rates
+                </span>
+                <span class="text-xs text-gray-400 uppercase tracking-widest">Web Dev</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
+                Currency Converter
+              </h3>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                Developed a responsive web application using HTML, CSS and JavaScript for real-time international currency conversion.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-300 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Integrated a currency exchange API for live rates and dynamic conversion.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Implemented DOM manipulation and error handling; deployed using GitHub Pages.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">HTML</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">CSS</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">JavaScript</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Exchange API</span>
+              </div>
+              <div class="flex items-center gap-3 no-print">
+                <button type="button" data-project="currency-converter" class="deep-dive-btn text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-crimson/15 border border-crimson/40 text-white hover:bg-crimson transition">
+                  Deep Dive
+                </button>
+                <a href="https://github.com/Harshit-Kr-Rai" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-crimson hover:text-white transition flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- University Management System -->
+          <article data-category="java" class="project-card red-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between reveal">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-graphite border border-white/15 text-xs font-bold uppercase tracking-wider text-gray-200">
+                  19 Passing Self-Tests
+                </span>
+                <span class="text-xs text-gray-400 uppercase tracking-widest">Core Java CLI</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold text-white mb-3">
+                University Management System
+              </h3>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
+                Built a modular Core Java 11+ CLI using OOP and Java Collections to manage academic records efficiently.
+              </p>
+              <ul class="space-y-2 text-sm text-gray-300 mb-6">
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Implemented enrollment checks, credit-weighted GPA, academic reports and CSV persistence.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i class="fa-solid fa-angle-right text-crimson mt-1"></i>
+                  <span>Added input validation, exception handling and dependency-free self-tests with <strong class="text-white">19 reported passing checks</strong>.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Java 11+</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">OOP</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">Collections</span>
+                <span class="px-2.5 py-1 rounded bg-graphite text-xs text-gray-300 border border-white/10">CSV</span>
+              </div>
+              <div class="flex items-center gap-3 no-print">
+                <button type="button" data-project="university-management" class="deep-dive-btn text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-crimson/15 border border-crimson/40 text-white hover:bg-crimson transition">
+                  Deep Dive
+                </button>
+                <a href="https://github.com/Harshit-Kr-Rai" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-crimson hover:text-white transition flex items-center gap-1.5">
+                  <i class="fa-brands fa-github"></i> GitHub
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EDUCATION TIMELINE ===================== -->
+    <section id="education" class="py-20 sm:py-24 bg-obsidian border-t border-white/5">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 reveal">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">Academics</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+            Education <span class="text-crimson">Timeline</span>
+          </h2>
+        </div>
+
+        <div class="relative border-l-2 border-crimson/40 pl-6 sm:pl-10 space-y-10 ml-3 sm:ml-6">
+          <!-- HIT -->
+          <div class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-crimson shadow-red-glow border-4 border-obsidian"></span>
+            <div class="red-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">Haldia Institute of Technology, Haldia</h3>
+                <span class="px-3 py-1 rounded-full bg-crimson/15 text-crimson text-xs font-bold w-fit">2023 – 2027</span>
+              </div>
+              <p class="text-gray-300 text-sm sm:text-base">B.Tech. – Computer Science &amp; Engineering (AI &amp; ML)</p>
+              <p class="text-white font-bold text-sm mt-2">CGPA: <span class="text-crimson">8.59 / 10</span></p>
+            </div>
+          </div>
+
+          <!-- Class XII -->
+          <div class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-graphite border-2 border-crimson"></span>
+            <div class="red-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">De Nobili School, Koradih, Dhanbad</h3>
+                <span class="px-3 py-1 rounded-full bg-graphite border border-white/10 text-gray-300 text-xs font-bold w-fit">2022</span>
+              </div>
+              <p class="text-gray-300 text-sm sm:text-base">Class XII &bull; CISCE</p>
+              <p class="text-white font-bold text-sm mt-2">Percentage: <span class="text-crimson">90.50%</span></p>
+            </div>
+          </div>
+
+          <!-- Class X -->
+          <div class="relative reveal">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-graphite border-2 border-crimson"></span>
+            <div class="red-card rounded-2xl p-6 sm:p-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <h3 class="text-xl font-bold text-white">De Nobili School, Koradih, Dhanbad</h3>
+                <span class="px-3 py-1 rounded-full bg-graphite border border-white/10 text-gray-300 text-xs font-bold w-fit">2020</span>
+              </div>
+              <p class="text-gray-300 text-sm sm:text-base">Class X &bull; CISCE</p>
+              <p class="text-white font-bold text-sm mt-2">Percentage: <span class="text-crimson">89%</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CERTIFICATIONS SECTION ===================== -->
+    <section id="certifications" class="py-20 sm:py-24 bg-void border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">Credentials</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+            Training &amp; <span class="text-crimson">Certifications</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          <div class="red-card rounded-2xl p-6 sm:p-8 flex gap-5 items-start reveal">
+            <div class="w-12 h-12 rounded-xl bg-crimson/15 text-crimson flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Generative AI Training Program</h3>
+              <p class="text-crimson text-sm font-bold mb-2">QSpiders</p>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Hands-on AI projects using Python, deep learning, generative AI and NLP.
+              </p>
+            </div>
+          </div>
+
+          <div class="red-card rounded-2xl p-6 sm:p-8 flex gap-5 items-start reveal">
+            <div class="w-12 h-12 rounded-xl bg-crimson/15 text-crimson flex items-center justify-center shrink-0 text-xl">
+              <i class="fa-brands fa-java"></i>
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-white">Java 17 Masterclass</h3>
+              <p class="text-crimson text-sm font-bold mb-2">Udemy</p>
+              <p class="text-gray-300 text-sm leading-relaxed">
+                Certificate of completion covering core Java 17 programming and object-oriented software development.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT SECTION ===================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-obsidian border-t border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Contact Info -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div class="flex items-center gap-3">
+              <span class="h-0.5 w-10 bg-crimson"></span>
+              <span class="text-xs sm:text-sm uppercase tracking-[0.25em] text-crimson font-bold">Get In Touch</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white">
+              Let's Build Something <span class="text-crimson">Impactful</span>
+            </h2>
+            <p class="text-gray-300 text-base leading-relaxed">
+              I'm open to internships, collaborative software projects, and AI/ML opportunities. Feel free to reach out directly via email or the message form.
+            </p>
+
+            <div class="space-y-4 pt-2">
+              <!-- Email Card with Copy Button -->
+              <div class="red-card rounded-xl p-4 flex items-center justify-between gap-3">
+                <a href="mailto:akumar57226@gmail.com" class="flex items-center gap-4 min-w-0">
+                  <span class="w-11 h-11 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-envelope"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs text-gray-400 uppercase tracking-wider">Email</p>
+                    <p class="text-sm sm:text-base text-white truncate">akumar57226@gmail.com</p>
+                  </div>
+                </a>
+                <button id="copy-email-btn" type="button" class="px-3.5 py-2 rounded-lg bg-graphite border border-white/10 hover:border-crimson hover:text-crimson text-xs font-bold uppercase tracking-wider transition shrink-0">
+                  Copy
+                </button>
+              </div>
+
+              <!-- Location Card -->
+              <div class="red-card rounded-xl p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-lg bg-crimson/15 text-crimson flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+                <div>
+                  <p class="text-xs text-gray-400 uppercase tracking-wider">Location</p>
+                  <p class="text-sm sm:text-base text-white">Haldia, West Bengal, India</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contact-form" class="red-card rounded-2xl p-6 sm:p-8 space-y-5" novalidate>
+              <h3 class="text-xl font-bold text-white mb-2">Send a Message</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Your Name</label>
+                  <input id="name" name="name" type="text" required placeholder="John Doe"
+                    class="w-full px-4 py-3 rounded-lg bg-void border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition" />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Your Email</label>
+                  <input id="email" name="email" type="email" required placeholder="john@example.com"
+                    class="w-full px-4 py-3 rounded-lg bg-void border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition" />
+                </div>
+              </div>
+              <div>
+                <label for="subject" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Subject</label>
+                <input id="subject" name="subject" type="text" required placeholder="Project Collaboration / Internship"
+                  class="w-full px-4 py-3 rounded-lg bg-void border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition" />
+              </div>
+              <div>
+                <label for="message" class="block text-xs uppercase tracking-wider text-gray-400 mb-2">Message</label>
+                <textarea id="message" name="message" rows="4" required placeholder="Write your message here..."
+                  class="w-full px-4 py-3 rounded-lg bg-void border border-white/10 text-white placeholder-gray-600 focus:outline-none focus:border-crimson transition resize-none"></textarea>
+              </div>
+              <div id="form-feedback" class="hidden text-sm rounded-lg px-4 py-3"></div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-crimson hover:bg-blood text-white font-bold uppercase tracking-wider text-sm transition shadow-red-glow flex items-center justify-center gap-2">
+                <i class="fa-regular fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-void border-t border-white/10 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-400 text-center sm:text-left">
+        &copy; <span id="year"></span> <strong class="text-white">Harshit Kumar Rai</strong>. All rights reserved.
+      </p>
+      <a href="#home" aria-label="Back to top" class="px-4 py-2 rounded-lg bg-charcoal border border-white/10 hover:border-crimson hover:text-crimson text-xs uppercase tracking-widest text-gray-300 transition flex items-center gap-2">
+        Back to Top <i class="fa-solid fa-arrow-up"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-charcoal border border-crimson text-white text-sm font-bold shadow-red-glow flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-check text-crimson"></i>
+    <span id="toast-message">Email copied to clipboard!</span>
+  </div>
+
+  <!-- ===================== PROJECT DEEP-DIVE MODAL ===================== -->
+  <div id="project-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-charcoal border border-crimson/50 shadow-red-glow-lg overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 bg-graphite border-b border-white/10">
+        <div>
+          <span id="modal-category" class="text-xs uppercase tracking-widest text-crimson font-bold">Category</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">Project Title</h3>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-lg bg-void border border-white/10 hover:border-crimson hover:text-crimson flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto text-sm sm:text-base">
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-crimson font-bold mb-1.5">Problem Statement</h4>
+          <p id="modal-problem" class="text-gray-300 leading-relaxed"></p>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-crimson font-bold mb-1.5">Architecture &amp; Workflow</h4>
+          <div id="modal-flow" class="flex flex-wrap items-center gap-2 text-xs text-white"></div>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-crimson font-bold mb-1.5">Key Highlights &amp; Outcomes</h4>
+          <ul id="modal-highlights" class="space-y-2 text-gray-300"></ul>
+        </div>
+        <div>
+          <h4 class="text-xs uppercase tracking-widest text-crimson font-bold mb-2">Tech Stack</h4>
+          <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
